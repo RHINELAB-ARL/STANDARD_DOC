@@ -1,0 +1,297 @@
+% ----------
+% Tech report template  --  memoir, pdfLaTeX, RevTeX-4.2 / AIP (aip, jmp, reprint) look
+% Build:  pdflatex main  ->  biber main  ->  pdflatex main  ->  pdflatex main
+% ----------
+\documentclass[article,10pt,a4paper,oneside]{memoir}
+
+% ----------
+% Options (all optional; defaults are in packages.tex)
+% ----------
+%\def\RHLfont{lm}          % text+math font: lm | libertinus | newtx | newpx | stix2
+%\def\RHLmath{1}           % physics, siunitx, cancel      (mathtools, bm, amsthm: always)
+%\def\RHLtikz{1}           % tikz, pgfplots, tikz-cd
+%\def\RHLfloats{1}         % multirow, tabularx, adjustbox
+%\def\RHLcode{1}           % listings
+%\def\RHLminted{0}         % minted boxes (needs -shell-escape)
+%\def\RHLalgo{0}           % algorithm2e
+%\def\RHLchem{0}           % mhchem
+%\def\RHLbibstyle{phys}    % phys | numeric-comp | alphabetic
+\def\RHLchem{1}            % (switched on here only to demonstrate \ce{})
+\def\RHLalgo{1}            % (switched on here only to demonstrate algorithm2e)
+
+\input{packages.tex}
+\input{config.tex}
+
+\addbibresource{bibb.bib} %Imports bibliography file
+
+% ----------
+% Variables
+% ----------
+
+\title{\textbf{Standard report template},
+\\
+{\small For standard internal reports and various purposes, checked and verified}
+\\ v1, first edition} % Full title of your tech report
+\runningtitle{Standard template} % Short title
+\author{Fujimiya Amane} % Full list of authors
+\runningauthor{Amane et al.} % Short list of authors
+\affiliation{} % Affiliation e.g. University or Company
+\department{Your Department} % Department or Office
+\memoid{RES-RP-XX} % ID of the tech report
+\theyear{Year} % year of the tech report
+\mydate{Full month, year} %the date
+
+% Classification block printed under "Keywords" on page 1.
+% Every field is optional: leave it empty (or delete the line) and it is not printed.
+\classcode{HOLDING/DEPARTMENT/FIELD/RES-RP-XX/v1/FYYYYY/SEC-0/PRI-0}  % full-length classification code
+\subjectclass{Primary subject; secondary subject}
+\msc{00A00 (primary), 00B00}               % Mathematics Subject Classification 2020
+\pacs{00.00.+x}                            % legacy PACS numbers, as in RevTeX/AIP
+\arxivclass{physics.gen-ph}
+\ccs{Software and its engineering $\to$ Documentation}
+\labfield{Laboratory field}
+\labcomponent{Section / component}
+\holding{Holding / organization}
+\doccode{Additional document code}
+\doctype{Research inquiry / proposal / notice / report}
+\security{Level}
+\priority{Level}
+\docstatus{Draft / reviewed / final}
+\docversion{v1 (first edition)}
+\supersedes{--}
+\relateddocs{Document codes of related reports}
+\fiscalyear{Year}
+\distribution{Internal / restricted / public}
+\reviewdate{Full month, year}
+\identifiers{Report no.\ RES-RP-XX; DOI / arXiv if any}
+\orcid{0000-0000-0000-0000}
+\contact{name@example.org}
+\license{Apache-2.0 (code), CC BY 4.0 (text)}
+\funding{None}
+
+% ----------
+% actual document
+% ----------
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    \noindent
+    This is a template for all RHINELAB-RINALAB \textbf{research topic inquiry} and analysis writing. Please use this template and specify information regarding what is required. This is a template for \textbf{writing}, so it is less strict than the majority of all templates. 
+    
+    This is \textbf{version 1} of the template. Rather would there not be a lot of changes, but just so happens, then here. 
+
+    \keywords{Keyword1, Keyword2, Keyword3}
+    \classification
+\end{abstract}
+
+\vspace{2.5cm}
+
+\thispagestyle{firstpage}
+
+\pagebreak
+
+% ----------
+% End of first page
+% ----------
+
+\startbody % body layout (RevTeX/AIP look); replaces \newgeometry{}
+
+\section{Specification}
+\label{sec:spec}
+
+Provide specification details, metaprogramming. 
+
+\subsection{Document code, priority}
+
+Provide document codes, additional document code, purpose, organization, authorship and anyone contributing to the report, identification of purpose (proposal, or research, indexing 01). Priority code, additional conditions. Does it override anything, or add to anything?
+
+\subsection{Body of issue}
+
+Who issue, team or departmental attachment. 
+
+\subsection{Date and Version}
+
+Version specification across versions, and similarly date of construction. \textbf{Do not remove old dates}, for versioning record. 
+
+\section{Introduction}
+\label{sec:intro}
+
+The introduction is to present:
+
+\begin{itemize}[topsep=1pt,itemsep=1pt]
+    \item Statement of the topic in particular, or research topic. 
+    \item Description of it. Field specification and whatever information regarding the \textbf{scope} of the topic analysis. 
+\end{itemize}
+
+Usually this is the only thing required. 
+
+\section{Details}
+
+Interjection and breakdowns, detailed analysis and so on of the topic in question. Mostly is to specify: 
+
+\begin{itemize}
+    \item The full chain of various \textbf{observations}, analysis, \textbf{thinking, logical arguments}, with \textbf{realization} of concepts of the (research) topic. 
+    \item \textbf{Problems} either born out pre-analysis or during analysis. Statement, descriptions and so on of that research topic or discussion topic. 
+    \item \textbf{Questions} regarding all aspects of the research analysis, including also \textit{question of problems} in regard to what exist. 
+    \item Series of \textbf{resolution} about the topic itself. Note that it is not \textbf{required to be perfect and complete}, absolutely not so. You do not resolve the problem here. If you want to, this is already a paper elsewhere.  
+\end{itemize}
+
+Those would be many conditions required of this section. You can also leave observations and thus. Indeed, one can also leave some \textbf{prototype} and more details. While this part is a named section, you should not be constrained to express the report this way, but \textbf{change it, with condition that this 'idea of the section like this'} exists in the final document. 
+
+If we are to say the principle here. 
+
+\begin{quote}
+    You \textbf{must} document the mess, the open questions, the partial resolutions. The template won't let you present only the clean story, and \textbf{never} will you go past this.
+\end{quote}
+
+\subsection{References and resources}
+
+Provide all resources, references taken during analysis, and any form of results, preliminary probing, and statements about availability of demos and so on if there exists any.
+
+\clearpage
+% ----------
+% Bibliography
+% ----------
+
+% \bibliography{../biblio.bib}
+% \bibliographystyle{abbrv}
+
+\appendix
+
+\section{An appendix}
+
+Appendix to more information. Analysis, cost process, etc. 
+
+\section{Another appendix}
+
+\subsection*{Subsectioning in appendix}
+
+Some more text, and a list:
+
+\blindenumerate
+
+\section{Technical element samples}
+\label{app:samples}
+
+Everything below is a working sample of the scientific packages; delete what you do not need. Cross-references use \texttt{cleveref}: see \cref{eq:schrodinger}, \cref{tab:sample} and, when TikZ is on, \cref{fig:tikz}.
+
+\subsection*{Mathematics}
+
+Equations are numbered continuously, as in AIP journals:
+\begin{equation}
+    \mathrm{i}\hbar\,\pdv{t}\ket{\psi(t)} = \hat H\ket{\psi(t)},
+    \label{eq:schrodinger}
+\end{equation}
+\begin{align}
+    \bm{\nabla}\cdot\bm{E} &= \frac{\rho}{\varepsilon_0}, &
+    \oint_{\partial\Omega}\bm{B}\cdot\mathrm{d}\bm{S} &= 0 .
+\end{align}
+Units and numbers with \texttt{siunitx}: $c = \SI{2.99792458e8}{\metre\per\second}$, $\hbar \approx \SI{1.0546e-34}{\joule\second}$.
+
+\begin{theorem}\label{thm:sample}
+    Every bounded monotone real sequence converges.
+\end{theorem}
+\begin{proof}
+    The supremum of the sequence is its limit.
+\end{proof}
+
+\ifnum\RHLtikz>0
+A commutative diagram with \texttt{tikz-cd}:
+\[
+  \begin{tikzcd}
+    A \arrow[r,"f"] \arrow[d,"g"'] & B \arrow[d,"h"] \\
+    C \arrow[r,"k"'] & D
+  \end{tikzcd}
+\]
+\fi
+
+\ifnum\RHLchem>0
+Chemistry with \texttt{mhchem}: \ce{2H2 + O2 -> 2H2O}.
+\fi
+
+\subsection*{Tables and figures}
+
+Captions follow the AIP forms: ``TABLE I.'' above a table, ``FIG.\ 1.'' below a figure.
+
+\begin{table}[htbp]
+    \caption{A table with AIP-style double rules.}
+    \label{tab:sample}
+    \centering
+    \begin{tabular}{lcr}
+        \aiptop
+        Quantity & Symbol & Value \\
+        \hline
+        Speed of light & $c$ & \SI{299792458}{\metre\per\second} \\
+        Planck constant & $h$ & \SI{6.62607015e-34}{\joule\second} \\
+        \aipbottom
+    \end{tabular}
+\end{table}
+
+\ifnum\RHLtikz>0
+\begin{figure}[htbp]
+    \centering
+    \subbottom[A TikZ diagram\label{fig:tikz-a}]{%
+      \begin{tikzpicture}[>=Stealth,node distance=0.4cm,every node/.style={draw,rounded corners=2pt,inner sep=2pt,font=\scriptsize}]
+        \node (a) {Observation};
+        \node (b) [right=of a] {Analysis};
+        \node (c) [right=of b] {Resolution};
+        \draw[->] (a) -- (b);
+        \draw[->] (b) -- (c);
+      \end{tikzpicture}}
+    \hfill
+    \subbottom[A \texttt{pgfplots} plot\label{fig:tikz-b}]{%
+      \begin{tikzpicture}
+        \begin{axis}[width=4.2cm,height=3.2cm,xlabel={$x$},ylabel={$\sin x$},tick label style={font=\scriptsize},label style={font=\small}]
+          \addplot[domain=0:6.28,samples=50,thick] {sin(deg(x))};
+        \end{axis}
+      \end{tikzpicture}}
+    \caption{Sub-floats are provided by memoir (\cref{fig:tikz-a,fig:tikz-b}); captions use the AIP form.}
+    \label{fig:tikz}
+\end{figure}
+
+\fi
+
+\ifnum\RHLalgo>0
+\begin{algorithm}[htbp]
+    \caption{Document the mess}
+    \KwIn{observations $O$}
+    \KwOut{report $R$}
+    $R \leftarrow \emptyset$\;
+    \ForEach{$o \in O$}{
+      append $o$ and its open questions to $R$\;
+    }
+    \Return{$R$}
+\end{algorithm}
+\fi
+
+\ifnum\RHLcode>0
+Inline code: \codeword{def f(x): return x**2}, and a Python object \pyobject{numpy.ndarray}.
+\fi
+
+\section{Citations}
+Items that are cited: \textit{The \LaTeX\ Companion} book \cite{latexcompanion} together with Einstein's journal paper \cite{einstein} and Dirac's book \cite{dirac}---which are physics-related items. Next, citing two of Knuth's books: \textit{Fundamental Algorithms} \cite{knuth-fa} and \textit{The Art of Computer Programming} \cite{knuthwebsite}.
+
+Remember to change this to your respective bibliography. Usually, the file that holds the bibliography in the path is \texttt{bibb.bib}, so beware of that. The below part where there is \texttt{printbibliography} does it work - it prints the bibliography. Cite them using the \texttt{cite} key seen in the above citation. 
+
+% ----------
+% Closing sections (AIP order): acknowledgments, declarations, data availability
+% ----------
+\RHLclosing{Acknowledgments}
+Thanks to whoever contributed to this report.
+
+\RHLclosing{Author declarations}
+\textit{Conflict of interest.} The authors have no conflicts to disclose.
+\textit{Author contributions.} State who did what.
+
+\RHLclosing{Data availability}
+State where the data and code supporting this report can be found.
+
+\medskip
+
+\RHLclosing{References}
+\printbibliography[heading=none] %Prints bibliography
+
+\end{document}
+
+% ----------

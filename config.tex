@@ -1,0 +1,253 @@
+% =====================================================================
+%  config.tex -- layout and look: memoir control apparatus, RevTeX-4.2 /
+%  AIP (aip, jmp, reprint) design cues.  pdfLaTeX.
+% =====================================================================
+\makeatletter
+\@ifclassloaded{memoir}{}{%
+  \ClassError{config}{This template requires the memoir class}%
+  {Use \string\documentclass[article,10pt,a4paper]{memoir} in main.tex.}}
+
+% ---------------------------------------------------------------------
+%  1. Page layout (memoir).  Same text block as the old template:
+%     A4, 418.25 pt wide, 591.53 pt high, centred -- on page 1 and after.
+% ---------------------------------------------------------------------
+\settypeblocksize{591.5302pt}{418.25368pt}{*}
+\setlrmargins{*}{*}{1}
+\setulmargins{101.40665pt}{*}{*}
+\setheadfoot{12pt}{30pt}
+\setheaderspaces{*}{25pt}{*}
+\checkandfixthelayout[fixed]
+\setlength{\textwidth}{418.25368pt}
+\setlength{\oddsidemargin}{17.3571pt}
+\setlength{\evensidemargin}{17.3571pt}
+\raggedbottom
+
+% ---------------------------------------------------------------------
+%  1b. Font-size ladder: memoir's is one step smaller than article's.
+%      Restore article's, so \Large, \large, ... look as in the old template.
+% ---------------------------------------------------------------------
+\renewcommand\tiny{\@setfontsize\tiny\@vpt\@vipt}
+\renewcommand\large{\@setfontsize\large\@xiipt{14}}
+\renewcommand\Large{\@setfontsize\Large\@xivpt{18}}
+\renewcommand\LARGE{\@setfontsize\LARGE\@xviipt{22}}
+\renewcommand\huge{\@setfontsize\huge\@xxpt{25}}
+\renewcommand\Huge{\@setfontsize\Huge\@xxvpt{30}}
+
+% ---------------------------------------------------------------------
+%  2. Document variables.  \foo{...} stores, \displayfoo prints.
+%     The first seven are the old ones; the rest feed the classification
+%     block under "Keywords" on page 1 (empty fields are not printed).
+% ---------------------------------------------------------------------
+\newcommand{\RHL@declarefield}[1]{%
+  \expandafter\newcommand\csname RHL@v@#1\endcsname{}%
+  \expandafter\newcommand\csname #1\endcsname[1]{%
+    \expandafter\def\csname RHL@v@#1\endcsname{##1}}%
+  \expandafter\newcommand\csname display#1\endcsname{\csname RHL@v@#1\endcsname}}
+\forcsvlist{\RHL@declarefield}{%
+  runningtitle,runningauthor,affiliation,department,memoid,theyear,mydate,%
+  classcode,subjectclass,msc,pacs,arxivclass,ccs,labfield,labcomponent,%
+  holding,doccode,doctype,security,priority,docstatus,docversion,supersedes,%
+  relateddocs,fiscalyear,distribution,reviewdate,identifiers,orcid,contact,%
+  license,funding}
+\newcommand{\fulltitle}[1]{\def\@fulltitle{#1}}
+
+% ---------------------------------------------------------------------
+%  3. Page 1: head block, title, "by", author -- unchanged look
+% ---------------------------------------------------------------------
+\date{}
+\pretitle{\Large \begin{center}}
+\posttitle{\\[2ex] \Large \textbf{by}\end{center}}
+
+\newlength{\RHLcoverdrop}\setlength{\RHLcoverdrop}{-77.25pt}
+\newlength{\RHLcovergap}\setlength{\RHLcovergap}{-5.45pt}
+\newcommand{\RHL@coverhead}{%
+  \setlength{\parskip}{0pt}% local to \maketitle
+  \vspace*{\RHLcoverdrop}%
+  \begin{center}
+    \textsc{\displayaffiliation}\\
+    \textsc{\displaydepartment}
+  \end{center}
+  \vspace*{25.8pt}% 0.5in in the old header, less the head-box offset
+  \noindent\displaymemoid\hfill\displaymydate\par
+  \vspace{\RHLcovergap}}
+\renewcommand{\maketitlehooka}{\RHL@coverhead}
+\renewcommand{\maketitlehookd}{\vspace{-11.1pt}}
+
+% ---------------------------------------------------------------------
+%  4. Abstract (memoir, run-in), Keywords and the classification block
+% ---------------------------------------------------------------------
+% memoir's abstract: small type, bold run-in label (same as the old 'abstract' package)
+\setlength{\parskip}{1em}      % cover-page state; \startbody switches to the AIP body
+\setlength{\parindent}{0pt}
+\abstractrunin
+\abslabeldelim{:}
+\setlength{\absleftindent}{25pt}
+\setlength{\absrightindent}{25pt}
+\setlength{\abstitleskip}{0pt}
+
+\providecommand{\keywords}[1]{\noindent \textbf{Keywords:} #1}
+
+\newcommand{\RHL@entry}[2]{%
+  \ifcsempty{RHL@v@#2}{}{\par\noindent\textbf{#1:}\ \csuse{RHL@v@#2}}}
+\newcommand{\classification}{%
+  \begingroup
+  \footnotesize\setlength{\parskip}{0.15em}%
+  \par\vskip 0.4em
+  \RHL@entry{Classification code}{classcode}%
+  \RHL@entry{Subject classification}{subjectclass}%
+  \RHL@entry{MSC 2020}{msc}%
+  \RHL@entry{PACS}{pacs}%
+  \RHL@entry{arXiv subject class}{arxivclass}%
+  \RHL@entry{Computing classification}{ccs}%
+  \RHL@entry{Laboratory field}{labfield}%
+  \RHL@entry{Section / component}{labcomponent}%
+  \RHL@entry{Holding / organization}{holding}%
+  \RHL@entry{Document code}{doccode}%
+  \RHL@entry{Document type}{doctype}%
+  \RHL@entry{Security level}{security}%
+  \RHL@entry{Priority}{priority}%
+  \RHL@entry{Status}{docstatus}%
+  \RHL@entry{Version}{docversion}%
+  \RHL@entry{Supersedes}{supersedes}%
+  \RHL@entry{Related documents}{relateddocs}%
+  \RHL@entry{Fiscal year}{fiscalyear}%
+  \RHL@entry{Distribution}{distribution}%
+  \RHL@entry{Review date}{reviewdate}%
+  \RHL@entry{Identifiers}{identifiers}%
+  \RHL@entry{ORCID}{orcid}%
+  \RHL@entry{Contact}{contact}%
+  \RHL@entry{License}{license}%
+  \RHL@entry{Funding}{funding}%
+  \par\endgroup}
+
+% ---------------------------------------------------------------------
+%  5. Page styles (memoir): first page = footer only; body = AIP running head
+% ---------------------------------------------------------------------
+\makepagestyle{firstpage}
+\makeevenhead{firstpage}{}{}{}
+\makeoddhead{firstpage}{}{}{}
+\makeevenfoot{firstpage}{\footnotesize \textbf{\textsc{\displayaffiliation} -- \displaytheyear}}{}{}
+\makeoddfoot{firstpage}{\footnotesize \textbf{\textsc{\displayaffiliation} -- \displaytheyear}}{}{}
+\aliaspagestyle{title}{firstpage}
+
+\makepagestyle{RHLaip}
+\makeevenhead{RHLaip}{\small\thepage\quad\displaymemoid}{}{\small\displayrunningauthor}
+\makeoddhead{RHLaip}{\small\displayrunningtitle}{}{\small\displaymemoid\quad\thepage}
+\makeevenfoot{RHLaip}{}{}{}
+\makeoddfoot{RHLaip}{}{}{}
+\pagestyle{firstpage}
+
+% ---------------------------------------------------------------------
+%  6. Body switch: call once, after the first page (replaces \newgeometry{})
+% ---------------------------------------------------------------------
+\newcommand{\startbody}{%
+  \clearpage
+  \pagestyle{RHLaip}%
+  \setlength{\parindent}{1em}%
+  \setlength{\parskip}{0pt plus 1pt}%
+  \linespread{0.9583}\selectfont}
+
+% ---------------------------------------------------------------------
+%  7. Headings, RevTeX-AIP style:  I. INTRODUCTION / A. Subsection / 1. Sub-sub
+% ---------------------------------------------------------------------
+\setsecnumdepth{subsubsection}
+\renewcommand*{\thesection}{\Roman{section}}
+\renewcommand*{\thesubsection}{\Alph{subsection}}
+\renewcommand*{\thesubsubsection}{\arabic{subsubsection}}
+\setsecnumformat{\csname the#1\endcsname.\quad}
+
+\newcommand{\RHL@headfont}{\normalfont\small\sffamily\bfseries\raggedright}
+\setbeforesecskip{0.8cm plus 1ex minus .2ex}
+\setaftersecskip{0.5cm}
+\setsecindent{0pt}
+\setsecheadstyle{\RHL@headfont\MakeTextUppercase}
+\setbeforesubsecskip{0.8cm plus 1ex minus .2ex}
+\setaftersubsecskip{0.5cm}
+\setsubsecindent{0pt}
+\setsubsecheadstyle{\RHL@headfont}
+\setbeforesubsubsecskip{0.8cm plus 1ex minus .2ex}
+\setaftersubsubsecskip{0.5cm}
+\setsubsubsecindent{0pt}
+\setsubsubsecheadstyle{\RHL@headfont\itshape}
+\setbeforeparaskip{3.25ex plus 1ex minus .2ex}
+\setafterparaskip{-1em}
+\setparaindent{\parindent}
+\setparaheadstyle{\normalfont\normalsize\itshape}
+\setbeforesubparaskip{3.25ex plus 1ex minus .2ex}
+\setaftersubparaskip{-1em}
+\setsubparaindent{\parindent}
+\setsubparaheadstyle{\normalfont\normalsize\bfseries}
+
+% appendices read "Appendix A: Title" (mixed case), as in AIP
+\newcommand{\RHL@appendixsetup}{%
+  \renewcommand*{\thesection}{\Alph{section}}%
+  \renewcommand*{\thesubsection}{\arabic{subsection}}%
+  \setsecnumformat{\appendixname\ \csname the##1\endcsname:\ }%
+  \setsecheadstyle{\RHL@headfont}}
+\apptocmd{\appendix}{\RHL@appendixsetup}{}{}
+
+% unnumbered closing sections stay upper-case even after \appendix
+\newcommand{\RHLclosing}[1]{%
+  \par\addvspace{0.8cm plus 1ex minus .2ex}%
+  {\RHL@headfont\MakeTextUppercase{#1}\par}\nobreak\vskip 0.5cm}
+
+% ---------------------------------------------------------------------
+%  8. Floats, captions (FIG. 1. / TABLE I.), footnotes
+% ---------------------------------------------------------------------
+\addto\captionsenglish{\renewcommand*{\figurename}{FIG.}\renewcommand*{\tablename}{TABLE}}
+\renewcommand*{\thetable}{\Roman{table}}
+\captionnamefont{\small}
+\captiontitlefont{\small}
+\captiondelim{.\ }
+\newsubfloat{figure}
+\newsubfloat{table}
+\subcaptionsize{\small}
+\setlength{\textfloatsep}{20pt plus 2pt minus 4pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\footmarkstyle{\textsuperscript{#1}\,}
+
+% AIP-style double rules for tables: \aiptop ... \aipbottom
+\newcommand{\aiptop}{\hline\hline\noalign{\vskip 2pt}}
+\newcommand{\aipbottom}{\noalign{\vskip 2pt}\hline\hline}
+
+% ---------------------------------------------------------------------
+%  9. Theorems, cross-references
+% ---------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\crefname{equation}{Eq.}{Eqs.}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Sec.}{Secs.}
+\crefname{appendix}{Appendix}{Appendices}
+
+% ---------------------------------------------------------------------
+%  10. Bibliography look (AIP: small type, tight)
+% ---------------------------------------------------------------------
+\ifdefstring{\RHLbibstyle}{phys}{\let\cite\supercite}{}   % AIP: superscript citation numbers
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\bibitemsep}{0pt}
+
+% ---------------------------------------------------------------------
+%  11. Code helpers (unchanged)
+% ---------------------------------------------------------------------
+\definecolor{bg}{gray}{0.95}
+\newcommand{\pyobject}[1]{\fbox{\color{red}{\texttt{#1}}}}
+\NewDocumentCommand{\codeword}{v}{\texttt{\textcolor{blue}{#1}}}
+\ifnum\RHLcode>0
+  \lstset{language=Python,keywordstyle={\bfseries \color{blue}}}
+\fi
+%\DeclareTCBListing{mintedbox}{...}  % see the old template; needs \def\RHLminted{1}
+
+\makeatother

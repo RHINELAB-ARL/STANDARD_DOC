@@ -1,0 +1,119 @@
+% =====================================================================
+%  packages.tex -- RHINELAB standard template (memoir, pdfLaTeX only)
+% =====================================================================
+%  Option switches.  Set any of them in main.tex BEFORE \input{packages.tex},
+%  e.g.   \def\RHLfont{newtx}   \def\RHLtikz{0}
+%  (a value of 1 loads the group, 0 skips it).
+% ---------------------------------------------------------------------
+\RequirePackage{etoolbox}
+
+\providecommand{\RHLfont}{lm}        % text+math font: lm | libertinus | newtx | newpx | stix2
+\providecommand{\RHLmath}{1}         % mathtools, bm, amsthm  (always on) + physics, siunitx, cancel
+\providecommand{\RHLtikz}{1}         % TikZ, pgfplots, tikz-cd
+\providecommand{\RHLfloats}{1}       % multirow, tabularx, adjustbox  (memoir sub-floats are always on)
+\providecommand{\RHLcode}{1}         % listings (inline/block code highlighting)
+\providecommand{\RHLminted}{0}       % minted boxes via tcolorbox -- needs -shell-escape + Pygments
+\providecommand{\RHLalgo}{0}         % algorithm2e pseudo-code
+\providecommand{\RHLchem}{0}         % mhchem (chemical formulae and equations)
+\providecommand{\RHLbibstyle}{phys}  % phys (AIP/APS-like, superscript numbers) | numeric-comp | alphabetic
+
+% ---------------------------------------------------------------------
+%  Language, encoding, fonts  (pdfLaTeX; replaces \usepackage{mlmodern})
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}                 % amsmath, mathtools, amsthm: always BEFORE the math-font packages
+\usepackage{mathtools}               % amsmath extensions
+\usepackage{amsthm}
+
+\ifdefstring{\RHLfont}{lm}{%
+  % Latin Modern: the Computer Modern look that RevTeX itself uses, and
+  % the closest drop-in for mlmodern (same design, standard T1 fonts).
+  \usepackage{lmodern}
+  \usepackage{amssymb}
+}{\ifdefstring{\RHLfont}{libertinus}{%
+  \usepackage{libertinus-type1}
+  \usepackage{libertinust1math}
+}{\ifdefstring{\RHLfont}{newtx}{%
+  \usepackage{newtxtext}             % Times-like (the published AIP look)
+  \usepackage{newtxmath}
+}{\ifdefstring{\RHLfont}{newpx}{%
+  \usepackage{newpxtext}             % Palatino-like
+  \usepackage{newpxmath}
+}{\ifdefstring{\RHLfont}{stix2}{%
+  \usepackage{stix2}
+}{%
+  \PackageError{packages}{Unknown \string\RHLfont\space value `\RHLfont'}%
+    {Use one of: lm, libertinus, newtx, newpx, stix2.}%
+}}}}}
+
+\usepackage{bm}                      % bold math; after the math font
+\usepackage{microtype}
+
+% ---------------------------------------------------------------------
+%  Scientific packages  (switchable groups)
+% ---------------------------------------------------------------------
+\ifnum\RHLmath>0
+  \usepackage[per-mode=symbol]{siunitx}   % units and numbers
+  \usepackage{physics}                                       % \ket, \bra, \dv, \pdv, ...
+  \usepackage{cancel}
+\fi
+
+\ifnum\RHLchem>0
+  \usepackage[version=4]{mhchem}
+\fi
+
+\ifnum\RHLtikz>0
+  \usepackage{tikz}
+  \usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,intersections,
+    shapes.geometric,shapes.misc,decorations.pathmorphing,decorations.markings,
+    patterns,quotes,angles}
+  \usepackage{pgfplots}
+  \pgfplotsset{compat=1.18}
+  \usepgfplotslibrary{fillbetween,statistics}
+  \usepackage{tikz-cd}
+\fi
+
+\ifnum\RHLfloats>0
+  \usepackage{multirow}
+  \usepackage{tabularx}
+  \usepackage{adjustbox}
+\fi
+
+\ifnum\RHLalgo>0
+  \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\fi
+
+% ---------------------------------------------------------------------
+%  General packages  (what the old template loaded, minus what memoir supplies:
+%  geometry, abstract, titling, fancyhdr, parskip, booktabs, setspace)
+% ---------------------------------------------------------------------
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{graphicx}
+\usepackage{blindtext}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\ifnum\RHLminted>0
+  \tcbuselibrary{minted}
+\fi
+\ifnum\RHLcode>0
+  \usepackage{listings}
+\fi
+%\usepackage{piton} % needs LuaLaTeX; not used under pdfLaTeX.
+
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}   % \cref{...}, set up in config.tex
+
+% ---------------------------------------------------------------------
+%  Bibliography (biblatex + biber)
+% ---------------------------------------------------------------------
+\ifdefstring{\RHLbibstyle}{phys}{%
+  % AIP / APS-like: superscript numbers, initials first, abbreviated journals
+  \usepackage[backend=biber,style=phys,biblabel=superscript,
+              articletitle=false,chaptertitle=false,sorting=none]{biblatex}
+}{%
+  \usepackage[backend=biber,style=\RHLbibstyle]{biblatex}
+}
